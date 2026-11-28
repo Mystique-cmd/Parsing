@@ -1,0 +1,24 @@
+
+ // Proposed grammar: division moved to the addition/subtraction level.
+%token NUMBER
+%start Expr
+
+%%
+
+Expr : Expr '+' Term
+     | Expr '-' Term
+     | Expr '/' Term
+     | Term
+     ;
+
+Term : Term '*' Exp
+     | Exp
+     ;
+
+Exp  : Factor '^' Exp
+     | Factor
+     ;
+
+Factor : NUMBER
+       | '(' Expr ')'
+       ;
