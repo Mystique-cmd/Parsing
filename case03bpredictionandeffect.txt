@@ -1,0 +1,2 @@
+Prediction: The right hand side would be computed first because the parenthesis override the  left associativity of the / operator as it is in the calculation rules.
+Effect: The trail was longer due to the additional operator and it was accepted by the parser
