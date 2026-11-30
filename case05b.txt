@@ -1,0 +1,3 @@
+case05b: (3 * 2) ^ 3
+Prediction: Parser groups  3 * 2 as a Term.
+            Multiplication reduces before the power, overriding default precedence (power of then multiplication).
