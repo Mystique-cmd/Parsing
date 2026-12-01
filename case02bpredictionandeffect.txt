@@ -1,0 +1,9 @@
+Owner: Michelle Barongo
+File: case02b.expr
+Change: removed the closing parenthesis from case02.
+
+Prediction before running:
+The parser reaches the end of input while still expecting a closing parenthesis, so it reports an error.
+
+Observation and effect after running:
+Observed error: "error in state 12, next symbol $end". Removing ')' prevents Factor : '(' Expr ')' from reducing; instead, the parser evaluates 8 / 2 as the right operand of '-' inside the unclosed parenthesis (reaching '(' Expr _ $end) and fails at end of input while expecting ')'.
