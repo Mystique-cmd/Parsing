@@ -1,0 +1,10 @@
+Prediction before running:
+I predict the parser will accept the expression and group it from right to left so that 3 ^ 2 reduces before 2 ^ 3, producing 512.
+
+Observation after running:
+The parser accepted the expression and shifted on the second '^' token so that the rightmost Factor '^' Factor reduced to Exp first, confirming the right associative grouping evaluates to 512.
+
+1 to 3 decisive trace lines:
+shift  :  Factor '^' Factor '^' _ NUMBER ...
+reduce :  Factor '^' Factor '^' _ Exp $end
+reduce :  Factor '^' _ Exp $end

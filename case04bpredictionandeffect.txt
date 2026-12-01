@@ -1,0 +1,5 @@
+Prediction before running:
+I predict that adding parentheses around 2 ^ 3 will override default right associativity and force the parser to reduce 2 ^ 3 first, producing 64.
+
+Effect of the change:
+Adding parentheses around the first power forced the parser to reduce 2 ^ 3 inside Factor before shifting the second '^' token, reversing the evaluation order from right first to left first so the result becomes 64.
