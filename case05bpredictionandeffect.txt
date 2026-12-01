@@ -1,0 +1,11 @@
+case05b: (3 * 2) ^ 3
+Prediction: I predict that the parser accepts the expression because multiplication reduces before the power, overriding default precedence (power of then multiplication).
+
+Observation: The parser accepts (3 * 2) ^ 3 and groups it as (3 * 2) ^ 3 (= 216); seeing ')' forces the multiplication to reduce all the way to Expr and then Factor before '^' is ever shifted.
+
+Trace evidence:
+reduce : '(' _ Term ')' ...
+shift  : '(' Expr ')' _ '^' ...
+reduce : _ Factor '^' ...
+
+Effect of the change: Wrapping 3 * 2 in parentheses forces Term '*' Exp to reduce inside '(' Expr ')' and become a single Factor before '^' is shifted, overriding default precedence and changing the grouping from 3 * (2 ^ 3) to (3 * 2) ^ 3.

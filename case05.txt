@@ -1,3 +1,0 @@
-Case05: 3 * 2 ^ 3
-Prediction: Raised to the power of has higher precedence than multiplication, therefore the expression should be grouped as 3 * (2 ^ 3).
-            The parser groups 2 ^ 3 as a Term before combining it with 3 at the Expr level
