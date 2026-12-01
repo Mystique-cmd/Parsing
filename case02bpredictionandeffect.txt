@@ -1,0 +1,9 @@
+Owner: Michelle Barongo
+File: case02b.expr
+Change: removed the closing parenthesis from case02.
+
+Prediction before running:
+The parser reaches the end of input while still expecting a closing parenthesis, so it reports an error.
+
+Observation and effect after running:
+Syntax error at end of input ($end). Removing ')' prevents Factor : '(' Expr ')' from reducing, so the parser treats 8 / 2 as the right operand of '-' inside the unclosed parenthesis and fails at EOF while expecting ')'.
