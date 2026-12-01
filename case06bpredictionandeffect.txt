@@ -1,0 +1,21 @@
+
+CASE 06B: PREDICTION AND EFFECT
+
+Expression:
+NUMBER '^' NUMBER
+
+Prediction before running:
+I expect the parser to accept this expression because it contains a valid power operation with two operands and one operator.
+
+Observation:
+The parser successfully reads the first NUMBER, shifts the power operator and then reads the second NUMBER. It reduces the expression through Factor, Exp, Term and Expr before displaying Accept!
+
+Trace evidence:
+shift  : Factor '^' NUMBER _
+reduce : Factor '^' _ Factor $end
+reduce : _ Exp $end
+reduce : _ Expr $end
+Accept!
+
+Effect of the change:
+The extra power operator has been removed, repairing the invalid expression in case 06. The parser now accepts the expression because the power operator has two valid operands.

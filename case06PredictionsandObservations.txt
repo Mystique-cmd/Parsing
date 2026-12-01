@@ -1,0 +1,23 @@
+
+CASE 06: PREDICTION, OBSERVATION AND TRACE LINE
+
+Expression:
+NUMBER '^' '^' NUMBER
+
+Question:
+Where does the parser first get stuck? Which tokens could it accept there?
+
+Prediction before running:
+I expect the parser to reject this expression because there are two consecutive power operators. After reading the first power operator, the parser expects an operand, such as a NUMBER or an opening parenthesis. Instead, it encounters another power operator, which makes the expression invalid.
+
+
+Observation:
+The parser successfully reads the first NUMBER and shifts the first power operator (^). It then encounters another power operator before receiving the second operand. The parser reports an error in state 9 because the second ^ is not a valid operand.
+
+Trace evidence:
+shift  : Factor '^' _ '^' ...
+error in state 9, next symbol '^'
+
+Conclusion:
+The parser rejects the expression because two power operators appear consecutively without an operand between them. At this point, it expects an operand beginning with NUMBER or an opening parenthesis '('.
+

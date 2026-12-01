@@ -1,0 +1,11 @@
+case01: 20 - 8 / 2
+Prediction before running:
+I predict the parser will accept the expression and group it as 20 - (8 / 2) because division has higher precedence than subtraction. The division will be evaluated first, producing 16.
+
+Observation after running:
+The parser accepted the expression and reduced 8 / 2 into a Term before reducing the subtraction into an Expr, confirming that division has higher precedence than subtraction.
+
+1 to 3 decisive trace lines:
+reduce : Expr '-' Term '/' _ Factor $end
+reduce : Expr '-' Term '/' _ Power $end
+reduce : Expr '-' _ Term $end
