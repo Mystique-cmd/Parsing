@@ -1,0 +1,11 @@
+case01b: (20 - 8) / 2
+Prediction before running:
+I predict the parser will accept the expression and group it as (20 - 8) / 2 because the parentheses force subtraction to be evaluated before division. The result should be 6.
+
+Observation after running:
+The parser accepted the expression and reduced 20 - 8 into an Expr inside the parentheses. It then reduced the parenthesised expression into a Factor before applying division, confirming that parentheses override the normal operator precedence.
+
+1 to 3 decisive trace lines:
+reduce : '(' Expr '-' Term ')' ...
+reduce : '(' _ Expr ')' ...
+reduce : _ Factor '/' ...
