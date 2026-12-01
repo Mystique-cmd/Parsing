@@ -6,4 +6,4 @@ Prediction before running:
 The parser reaches the end of input while still expecting a closing parenthesis, so it reports an error.
 
 Observation and effect after running:
-Syntax error at end of input ($end). Removing ')' prevents Factor : '(' Expr ')' from reducing, so the parser treats 8 / 2 as the right operand of '-' inside the unclosed parenthesis and fails at EOF while expecting ')'.
+Observed error: "error in state 12, next symbol $end". Removing ')' prevents Factor : '(' Expr ')' from reducing; instead, the parser evaluates 8 / 2 as the right operand of '-' inside the unclosed parenthesis (reaching '(' Expr _ $end) and fails at end of input while expecting ')'.
