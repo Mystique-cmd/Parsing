@@ -46,3 +46,26 @@ In Windows PowerShell:
 In Git Bash (MINGW64):
     cmd.exe //c "jacc.bat -p -t -v TeamArithmetic.jacc -r challenge.expr"
     cmd.exe //c "jacc.bat -p -t -v ReviewCopy.jacc -r challenge.expr"
+## 4. Peer Pair Challenge Predictions (Companion Files)
+
+- **Pair A:** Gladys Muthoni & Angel Wangari (tested Pair C's `case06b.expr`)
+- **Pair B:** Michelle Barongo & Adelaide Myra (tested Pair A's `case04b.expr`)
+- **Pair C:** Hillary Muthee & Melisa Mugure (tested Pair B's `case02b.expr`)
+
+| Receiving Pair | Companion File Tested | Predicted Outcome | Actual Outcome & What Each Pair Learned |
+| :--- | :--- | :--- | :--- |
+| **Pair A** (Gladys Muthoni & Angel Wangari) | `case06b.expr` (`2 ^ 3`) | **Accept** — removing the duplicate `^` restores a valid binary power expression (`NUMBER '^' NUMBER`). | **Accept!** Supplying a valid `NUMBER` right operand after `^` resolves the state 9 syntax error from `case06`. |
+| **Pair B** (Michelle Barongo & Adelaide Myra) | `case04b.expr` (`(2 ^ 3) ^ 2`) | **Accept** — parentheses override right-associativity so `2 ^ 3` reduces first (= `64`). | **Accept!** Parenthesizing the left power forces it to reduce inside `Factor` before the second `^` shifts. |
+| **Pair C** (Hillary Muthee & Melisa Mugure) | `case02b.expr` (`'(' NUMBER '-' NUMBER '/' NUMBER`) | **Syntax Error** at end of input (`$end`) due to the missing closing parenthesis. | **Error (`state 12, $end`)!** Without `')'`, `Factor : '(' Expr ')'` cannot reduce and the parser fails at EOF. |
+
+---
+
+## 5. Commands to Run challenge.expr Against Both Grammars (For Live Demo)
+
+In Windows PowerShell:
+    .\jacc.bat -p -t -v TeamArithmetic.jacc -r challenge.expr
+    .\jacc.bat -p -t -v ReviewCopy.jacc -r challenge.expr
+
+In Git Bash (MINGW64):
+    cmd.exe //c "jacc.bat -p -t -v TeamArithmetic.jacc -r challenge.expr"
+    cmd.exe //c "jacc.bat -p -t -v ReviewCopy.jacc -r challenge.expr"
