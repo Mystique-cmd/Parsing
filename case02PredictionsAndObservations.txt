@@ -1,0 +1,15 @@
+Owner: Michelle Barongo
+File: case02.expr
+Expression: (20 - 8) / 2
+
+Prediction before running:
+(20 - 8) / 2 = 6. The subtraction is grouped first.
+Reason: In case 1 (20 - 8 / 2), division binds tighter, so 8 / 2 is the right operand of the minus. Here the parentheses force 20 - 8 to be reduced first, so it becomes the left operand of the division.
+
+Observation after running:
+The parser accepted the expression (Accept!) and grouped it as ((20 - 8) / 2). The grammar rule responsible is Factor : '(' Expr ')' (in TeamArithmetic.jacc), which reduces the enclosed subtraction Expr into a single Factor and then Term before '/' is shifted, making (20 - 8) the left operand of the division.
+
+1 to 3 decisive trace lines:
+shift  :  '(' Expr ')' _ '/' ...
+reduce :  _ Factor '/' ...
+reduce :  _ Term '/' ...
