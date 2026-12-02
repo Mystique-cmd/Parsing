@@ -1,0 +1,10 @@
+case05: 3 * 2 ^ 3
+Prediction: I predict that the parser will accept this expression because exponential has higher precedence than multiplication.
+
+Observation: The parser accepts 3 * 2 ^ 3 and groups it as 3 * (2 ^ 3) (= 24);
+                upon seeing '^' after the second NUMBER, it leaves Term '*' waiting on the stack, shifts '^', reduces 2 ^ 3 into Exp first, and only then reduces Term '*' Exp.
+
+Trace evidence:
+goto   : Term '*' Factor _ '^' ...
+shift  : Term '*' Factor '^' _ NUMBER ...
+reduce : Term '*' _ Exp $end

@@ -1,9 +1,12 @@
-Owner: Adelaide Myra
-File: case05b.expr
-Change: added parentheses around 3 * 2 -> '(' NUMBER '*' NUMBER ')' '^' NUMBER
+case05b: (3 * 2) ^ 3
+Prediction: I predict that the parser accepts the expression because multiplication reduces before the power, overriding default precedence (power of then multiplication).
 
-Prediction before running:
-I predict that adding parentheses around 3 * 2 will override operator precedence and force 3 * 2 to reduce first, grouping the expression as (3 * 2) ^ 3 = 216.
+Observation: The parser accepts (3 * 2) ^ 3 and groups it as (3 * 2) ^ 3 (= 216); 
+                seeing ')' forces the multiplication to reduce all the way to Expr and then Factor before '^' is ever shifted.
 
-Observation and effect after running:
-Adding parentheses forced '(' Term '*' NUMBER ')' to reduce to Factor before '^' was shifted, changing the grouping from 3 * (2 ^ 3) to (3 * 2) ^ 3 and ending in Accept!.
+Trace evidence:
+reduce : '(' _ Term ')' ...
+shift  : '(' Expr ')' _ '^' ...
+reduce : _ Factor '^' ...
+
+Effect of the change: Wrapping 3 * 2 in parentheses forces Term '*' Exp to reduce inside '(' Expr ')' and become a single Factor before '^' is shifted, overriding default precedence and changing the grouping from 3 * (2 ^ 3) to (3 * 2) ^ 3.
