@@ -1,0 +1,9 @@
+Owner: Adelaide Myra
+File: case05b.expr
+Change: added parentheses around 3 * 2 -> '(' NUMBER '*' NUMBER ')' '^' NUMBER
+
+Prediction before running:
+I predict that adding parentheses around 3 * 2 will override operator precedence and force 3 * 2 to reduce first, grouping the expression as (3 * 2) ^ 3 = 216.
+
+Observation and effect after running:
+Adding parentheses forced '(' Term '*' NUMBER ')' to reduce to Factor before '^' was shifted, changing the grouping from 3 * (2 ^ 3) to (3 * 2) ^ 3 and ending in Accept!.
